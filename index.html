@@ -2,7 +2,7 @@
 <meta name=viewport content="width=device-width,initial-scale=1"><script async src="https://www.googletagmanager.com/gtag/js?id=G-DDBP5R3S1B"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());
 gtag('config','G-DDBP5R3S1B',{send_page_view:false});
-const gaPV=()=>gtag('event','page_view',{page_location:location.href,page_path:location.pathname+location.hash.slice(1),page_title:document.title});
+const gaPV=()=>gtag('event','page_view',{page_location:location.href,page_path:location.pathname.replace(/[/]$/,'')+(location.hash.slice(1)||'/'),page_title:document.title});
 addEventListener('load',gaPV);addEventListener('hashchange',gaPV);</script>
 <title>Навчальна база</title>
 <link rel=icon href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
