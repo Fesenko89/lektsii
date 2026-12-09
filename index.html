@@ -195,7 +195,7 @@ function subjOrder(){const now=Date.now(),M=D.moodle||{},sc={};
  // розклад сесії (якщо є): предмет з розкладу — у «Цій сесії», вище той, у кого найближча пара
  const st=t=>new Set((t.toLowerCase().match(/[а-яіїєґa-z]{4,}/g)||[]).map(w=>w.slice(0,5)));
  (D.session||[]).forEach(x=>{const xs=st(x.subject);const s=D.subjects.map(s=>{const ss=st(s.name);let k=0;ss.forEach(w=>xs.has(w)&&k++);return[s,ss.size?k/ss.size:0]}).sort((a,b)=>b[1]-a[1])[0];
-  if(!s||s[1]<.6)return;const ds=(x.dates||[]).map(d=>Date.parse(d)).filter(Boolean),nx=ds.filter(d=>d>now-864e5).sort()[0];
+  if(!s||s[1]<.6)return;const ds=(x.dates||[]).map(d=>Date.parse(d)).filter(Boolean),nx=ds.filter(d=>d>now-80*6e4).sort((a,b)=>a-b)[0];   // пара, що йде зараз, теж рахується
   if(nx)bump(s[0].id,now+2e12-nx);else if(!ds.length||Math.max(...ds)>now-7*864e5)bump(s[0].id,Math.max(now-1,...ds))});
  const az=(a,b)=>a.name.localeCompare(b.name,'uk');
  return {cur:D.subjects.filter(s=>sc[s.id]).sort((a,b)=>sc[b.id]-sc[a.id]||az(a,b)),other:D.subjects.filter(s=>!sc[s.id]).sort(az)}}
